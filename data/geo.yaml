@@ -73,3 +73,7 @@ bruno-infinite-worlds-1584: {lat: 51.51, lon: -0.13, area: Europe, themes: [plur
 official-uap-investigations-guide: {lat: 38.9, lon: -77.04, area: Worldwide, themes: [official-investigation, anomalies]}
 search-for-life-guide: {lat: 38.43, lon: -79.84, area: Worldwide, themes: [plurality-of-worlds]}
 contact-claims-guide: {lat: 46.2, lon: 6.15, area: Worldwide, themes: [contact-claims, spirit-contact]}
+agganna-sutta-what-came-first: {lat: 27.51, lon: 82.05, area: South Asia, themes: [descent-from-heaven, primordial-waters, new-translations]}
+infancy-gospel-thomas-papyrus: {lat: 30.05, lon: 31.25, area: Africa, themes: [recovered-texts, new-translations]}
+hymn-to-babylon-2025: {lat: 33.06, lon: 44.25, area: West Asia, themes: [recovered-texts, new-translations]}
+new-translations-2014-2026-guide: {lat: 48.15, lon: 11.58, area: Worldwide, themes: [new-translations, recovered-texts]}

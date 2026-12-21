@@ -268,3 +268,13 @@ works:
     kind: primary
     url: https://ctext.org/huainanzi
     note: All 21 chapters on the Chinese Text Project, with the scanned base edition.
+  # --- Newly readable (2025–2026)
+  - title: Herculaneum Papyri read by the Vesuvius Challenge (PHerc. 172, 1667, 139)
+    author: Philodemus and an unknown author; Vesuvius Challenge papyrologists
+    date: 2025–2026
+    year: -50
+    language: Greek
+    tradition: [Epicureanism, Recent translations]
+    kind: report
+    url: https://research.uky.edu/news/day-herculaneum-scrolls-began-speaking-again
+    note: "First titles read inside rolled scrolls (Philodemus, On Vices 1; On the Gods 8) and the full virtual unwrapping of PHerc. 1667. Editions in preparation."

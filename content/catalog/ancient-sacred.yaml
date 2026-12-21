@@ -609,3 +609,100 @@ works:
     kind: report
     url: https://aiatsis.gov.au/research/ethical-research/aiatsis-code-ethics
     note: The national standard for research involving Aboriginal and Torres Strait Islander peoples, including the handling of secret and sacred knowledge. Read before using any Dreaming narrative.
+  # --- Recent translations and newly readable texts (2014–2026)
+  - title: "Literary Texts from the Sippar Library V: A Hymn in Praise of Babylon and the Babylonians"
+    author: Anmar A. Fadhil and Enrique Jiménez
+    date: Iraq (2025)
+    year: -1100
+    language: Akkadian, with English translation
+    tradition: [Mesopotamian, Recent translations]
+    kind: edition
+    url: https://core-cms.cambridgecore.org/core/services/aop-cambridge-core/content/view/B477D54E6554CA35718880339B3736CD/S0021088924000238a.pdf/literary-texts-from-the-sippar-library-v-a-hymn-in-praise-of-babylon-and-the-babylonians.pdf
+    note: Open access (CC BY-NC-SA 4.0). First edition of a lost Babylonian school classic, reconstructed with help from the Electronic Babylonian Library's fragment matching.
+  - title: "The Earliest Manuscript of the So-called Infancy Gospel of Thomas: Editio princeps of P.Hamb.Graec. 1011"
+    author: Lajos Berkes and Gabriel Nocchi Macedo
+    date: ZPE 229 (2024); new fragment ZPE 236 (2025)
+    year: 400
+    language: Greek
+    tradition: [Early Christian, Apocrypha, Recent translations]
+    kind: edition
+    url: https://orbi.uliege.be/bitstream/2268/331147/1/berkes_macedo_14.3.pdf
+    note: Authors' version, free. The oldest known copy of the Infancy Gospel of Thomas, 4th–5th century.
+  - title: "Dating ancient manuscripts using radiocarbon and AI-based writing style analysis"
+    author: Mladen Popović and others
+    date: PLOS ONE 20(6), June 2025
+    language: English
+    tradition: [Second Temple Judaism, Recent translations]
+    kind: study
+    url: https://pubmed.ncbi.nlm.nih.gov/40465545/
+    note: Open access. The 'Enoch' model, trained on 24 newly radiocarbon-dated samples, suggests many Dead Sea Scrolls are older than previously thought.
+  - title: "The Mandaean Book of John: Critical Edition, Translation, and Commentary"
+    author: Charles G. Häberl and James F. McGrath (eds.)
+    date: De Gruyter, 2019/2020
+    language: Mandaic, with English translation
+    tradition: [Gnostic, Mandaean, Recent translations]
+    kind: edition
+    url: https://digitalcommons.butler.edu/facsch_papers/1065
+    note: The text-and-translation part of the book is free in the Butler University repository for non-commercial use. A central scripture of the Mandaeans, the Gnostic religion that survives today.
+  - title: The Tsinghua University Warring States Bamboo Manuscripts — Studies and Translations
+    author: Edward L. Shaughnessy and international team
+    date: Tsinghua University Press, from 2023
+    year: -305
+    language: Chinese (Chu script), with English translation
+    tradition: [Chinese, Recent translations]
+    kind: translation
+    url: https://www.ctwx.tsinghua.edu.cn/en/info/1287/1027.htm
+    note: Each volume gives the original script, a modern transcription and an annotated English translation. Eighteen volumes planned.
+  - title: The Kojiki 古事記, An Account of Ancient Matters
+    author: Ō no Yasumaro (712)
+    date: Columbia University Press, 2014
+    year: 712
+    language: Classical Japanese, in translation
+    tradition: [Japanese, Shinto, Recent translations]
+    kind: translation
+    translator: Gustav Heldt (2014)
+    url: https://www.degruyterbrill.com/document/doi/10.7312/held16388/html
+    note: A complete, readable modern translation of Japan's oldest book.
+  - title: "Kojiki 古事記: Fully Revised Edition"
+    author: Ō no Yasumaro; B. H. Chamberlain, revised by Matthieu Felt
+    date: Tuttle, 2025
+    year: 712
+    language: Classical Japanese, in translation
+    tradition: [Japanese, Shinto, Recent translations]
+    kind: translation
+    translator: B. H. Chamberlain (1882), revised by Matthieu Felt (2025)
+    url: https://groups.google.com/g/pmjs/c/2x63SzhRhC0
+    note: Chamberlain's classic with modernised names and the passages he left in Latin now in English.
+  - title: Murty Classical Library of India
+    author: Sheldon Pollock (founding general editor)
+    date: Harvard University Press, since 2015
+    language: Indian languages, with facing English translations
+    tradition: [Hindu, Buddhist, Sufi, Recent translations]
+    kind: collection
+    url: https://ci.nii.ac.jp/ncid/BB18066564
+    note: "Bilingual editions of Indian classics, including The Questions of Milinda (tr. Maria Heim, 2025), The Buddha's Path to Awakening (tr. Sarah Shaw, 2025) and the Therīgāthā (tr. Charles Hallisey, 2015)."
+  - title: "84000: Translating the Words of the Buddha"
+    author: "84000"
+    date: since 2010
+    language: Classical Tibetan, in translation
+    tradition: [Tibetan Buddhist, Recent translations]
+    kind: collection
+    url: https://84000.co/?lang=zh
+    note: Free English translations of the Tibetan canon; half the Kangyur published by 2026, the rest due by 2035.
+  - title: SuttaCentral — Bhikkhu Sujato's translations of the four main Nikāyas
+    author: Bhikkhu Sujato
+    date: since 2018
+    language: Pali, with English translation
+    tradition: [Buddhist, Theravada, Recent translations]
+    kind: translation
+    url: https://github.com/suttacentral/bilara-data
+    note: Public-domain (CC0) translations aligned with the Pali sentence by sentence; the open data behind SuttaCentral.
+  - title: The Digital Florentine Codex
+    author: Getty Research Institute (ed. Kim N. Richter and Alicia Maria Houtrouw)
+    date: "2023"
+    year: 1577
+    language: Nahuatl and Spanish, with English translations
+    tradition: [Aztec, Mesoamerican, Recent translations]
+    kind: edition
+    url: https://www.getty.edu/news/a-rare-500-year-old-manuscript-gets-a-second-life-online
+    note: Free, searchable online edition of Sahagún's twelve-book Nahua encyclopedia with transcriptions and translations.

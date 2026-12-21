@@ -371,3 +371,39 @@ works:
     kind: primary
     url: https://archive.org/search?query=%22A+Vision%22+Yeats+1925
     note: Yeats' system of history and the soul, built from the "communicators" who spoke through his wife from 1917. The 1925 edition is public domain in the US.
+  # --- Recent translations (2014–2026)
+  - title: "Picatrix: A Medieval Treatise on Astral Magic"
+    author: Ghāyat al-Ḥakīm (10th century), Latin version
+    date: Penn State University Press, 2019
+    year: 1000
+    language: Latin (from Arabic), in translation
+    tradition: [Astral magic, Islamic esotericism, Recent translations]
+    kind: translation
+    translator: Dan Attrell and David Porreca (2019)
+    url: https://muse.jhu.edu/book/103429
+    note: The first complete English translation of the Latin Picatrix, based on David Pingree's edition, with an introduction on its sources and cosmology.
+  - title: The Ancient Egyptian Book of Thoth II
+    author: Richard Jasnow and Karl-Theodor Zauzich
+    date: Harrassowitz, 2021
+    language: Demotic, with English translation
+    tradition: [Egyptian, Hermetic, Recent translations]
+    kind: edition
+    url: https://www.harrassowitz-verlag.de/The_Ancient_Egyptian_Book_of_Thoth_II/title_6934.ahtml
+    note: Revised transliteration and translation with 89 newly identified fragments. For general readers, see the same authors' Conversations in the House of Life (2014, reissued 2022).
+  - title: Epistles of the Brethren of Purity (Rasāʾil Ikhwān al-Ṣafāʾ)
+    author: Ikhwān al-Ṣafāʾ (10th century); ed. Nader El-Bizri and others
+    date: Oxford University Press / Institute of Ismaili Studies, since 2008
+    year: 960
+    language: Arabic, with English translation
+    tradition: [Islamic esotericism, Neoplatonist, Recent translations]
+    kind: edition
+    url: https://www.iis.ac.uk/?p=8916
+    note: First critical edition and English translation of all 52 epistles, in 17 bilingual volumes; recent volumes include Epistles 29–31 (2021) and Epistle 9 (2024).
+  - title: Kyprianos Database of Ancient Ritual Texts and Objects
+    author: University of Würzburg (Korshi Dosoo and team)
+    date: since 2020
+    language: Coptic, Greek and other languages, with English translations
+    tradition: [Grimoire, Early Christian, Recent translations]
+    kind: archive
+    url: https://www.coptic-magic.phil.uni-wuerzburg.de/index.php/the-database/
+    note: Free online corpus of magical texts from Roman, Byzantine and Islamic Egypt, beginning with all known Coptic magical texts.

@@ -36,7 +36,7 @@ sources:
 ---
 
 ::: note Why this matters
-Most of what we can read from antiquity survived because it was copied again and again. The finds below are different: texts that dropped out of the copying tradition and came back from the ground, from a tomb, or from inside a carbonised scroll. Several have changed what scholars think about the origins of the traditions in this archive. Some were only translated in full into English in the last twenty years.
+Most of what we can read from antiquity survived because it was copied again and again. The finds below are different: texts that dropped out of the copying tradition and came back from the ground, from a tomb, or from inside a carbonised scroll. Several have changed what scholars think about the origins of the traditions in this archive. Some were only translated in full into English in the last twenty years. For finds and translations since 2014, see [Newly Translated, 2014–2026](new-translations-2014-2026-guide.html).
 :::
 
 ## Gnostic and early Christian
