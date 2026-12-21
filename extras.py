@@ -304,7 +304,7 @@ def run(b, site, texts, works, libraries, secs):
     dl = site.get("repo_url", "").rstrip("/") + "/releases/latest/download/"
     rel = site.get("repo_url", "").rstrip("/") + "/releases/tag/app-latest"
     cards = [
-        ("main", "Android", "Arcana-Library.apk", "For phones and tablets (Android 7 or newer). About 20 MB."),
+        ("main", "Android", "Arcana-Library.apk", "For phones and tablets (Android 7 or newer). About 13 MB."),
         ("", "Windows", "Arcana-Library-Setup.exe", "Installer for Windows 10 and 11, with a Start-menu and desktop icon."),
         ("", "Mac", "Arcana-Library-mac.dmg", "For Intel and Apple-silicon Macs. Drag the app into Applications."),
         ("", "Linux", "Arcana-Library-linux.AppImage", "Runs on most distributions; a .deb package is on the release page."),
@@ -320,7 +320,7 @@ def run(b, site, texts, works, libraries, secs):
 <ol>
 <li>Download <strong>Arcana-Library.apk</strong> on your phone and tap it when the download finishes.</li>
 <li>Android will ask whether to allow your browser to install apps. Turn on <em>Allow from this source</em>, go back and tap <em>Install</em>. (The app is not in the Play Store, which is why Android asks.)</li>
-<li>To update later, download and install the new file the same way. If Android says the app “conflicts with an existing package”, uninstall the old version first (this happens only until the builds use a permanent signing key).</li>
+<li>To update later, download and install the new file the same way: it installs over the old app and keeps your saved texts and reading places. (If you installed a test version from before 22 December 2026 and Android says the app “conflicts with an existing package”, uninstall that old version once, then install again.)</li>
 </ol>
 <h3>Windows</h3>
 <p>Run <strong>Arcana-Library-Setup.exe</strong>. Because the installer is not signed with a paid certificate, Windows SmartScreen may say it “protected your PC”: choose <em>More info</em> → <em>Run anyway</em>.</p>
