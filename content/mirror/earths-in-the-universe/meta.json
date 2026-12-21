@@ -1,0 +1,107 @@
+{
+ "id": "earths-in-the-universe",
+ "source": "gutenberg",
+ "ebook": 16044,
+ "repo": "GITenberg/Earths-In-Our-Solar-System-Which-Are-Called-Planets-and-Earths-In-The-Starry-Heaven-Their-Inh__16044",
+ "title": "Earths in Our Solar System … and Earths in the Starry Heaven",
+ "catalog_title": "Earths in the Universe",
+ "author": "Emanuel Swedenborg (Swedenborg Society translation)",
+ "year": 1758,
+ "section": "extraterrestrial",
+ "start": "https://www.gutenberg.org/ebooks/16044",
+ "basis": "Written in Latin in 1758; the English translation was first issued in 1860. Project Gutenberg lists it as public domain in the USA.",
+ "edition": "Swedenborg Society translation, first issued 1860; this text is from the Society's 1962 reprint",
+ "credits": [
+  "Produced by Juliet Sutherland, William Flis, and the Online Distributed Proofreading Team at http://www.pgdp.net"
+ ],
+ "fetched": "2026-12-21",
+ "check": "38,063 words here against 38,028 in Project Gutenberg's plain-text edition (100.1%); the last words match. The small difference is production notes, illustration labels and page numbers.",
+ "mentions_gutenberg": [],
+ "pages": [
+  {
+   "file": "001.html",
+   "title": "Title page",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "002.html",
+   "title": "Earths in the Universe",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "003.html",
+   "title": "The Earth or Planet Mercury, and its Spirit and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "004.html",
+   "title": "The Earth or Planet Jupiter, and its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "005.html",
+   "title": "The Earth or Planet Mars, and its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "006.html",
+   "title": "The Earth or Planet Saturn, and its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "007.html",
+   "title": "The Earth or Planet Venus, and its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "008.html",
+   "title": "The Spirits and Inhabitants of the Moon",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "009.html",
+   "title": "The Reasons Why the Lord Willed to Be Born on Our Earth, and not on Any Other",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "010.html",
+   "title": "Earths in the Starry Heaven",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "011.html",
+   "title": "The First Earth in the Starry Heaven, and Its Spirits and Inhabitants: from Things Heard and Seen",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "012.html",
+   "title": "The Second Earth in the Starry Heaven, And its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "013.html",
+   "title": "The Third Earth in the Starry Heaven, and Its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "014.html",
+   "title": "The Fourth Earth in the Starry Heaven, And its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "015.html",
+   "title": "The Fifth Earth in the Starry Heaven, and Its Spirits and Inhabitants",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "016.html",
+   "title": "Index of Subjects",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  },
+  {
+   "file": "017.html",
+   "title": "Index of Scripture References",
+   "source": "https://www.gutenberg.org/ebooks/16044"
+  }
+ ]
+}

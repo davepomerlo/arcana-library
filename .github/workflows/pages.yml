@@ -1,8 +1,8 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
 # Once a week (and on manual runs) it first checks L/L Research for new channelling
 # transcripts (data/llresearch-index.json, links only) and OpenAlex for new scholarship
-# (data/new-scholarship.json), and commits those files if they changed. It also downloads any
-# books queued in data/sacred-texts-mirror.yaml from sacred-texts.com (tools/mirror_sacred_texts.py).
+# (data/new-scholarship.json), and commits those files if they changed. On every run it imports any
+# new `source: gutenberg` books listed in data/sacred-texts-mirror.yaml (tools/import_gutenberg.py).
 # One-time setup: repository Settings → Pages → Source: "GitHub Actions".
 name: Build and publish site
 
@@ -45,6 +45,20 @@ jobs:
             git add data/
             git commit -m "Weekly update: channelling index and new scholarship"
             git push
+          fi
+      - name: Import new books from Project Gutenberg
+        # Books already in content/mirror/ are skipped, so this only does work when a new
+        # `source: gutenberg` entry is added to data/sacred-texts-mirror.yaml.
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          python tools/import_gutenberg.py || true
+          if [ -n "$(git status --porcelain -- content/mirror/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+            git add content/mirror/
+            git commit -m "Import books from Project Gutenberg"
+            git pull --rebase && git push
           fi
       - name: Mirror queued books from sacred-texts.com
         # Switched off: sacred-texts.com answers every request from GitHub's servers with

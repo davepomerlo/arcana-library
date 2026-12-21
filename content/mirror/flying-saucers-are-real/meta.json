@@ -1,0 +1,132 @@
+{
+ "id": "flying-saucers-are-real",
+ "source": "gutenberg",
+ "ebook": 5883,
+ "repo": "GITenberg/The-Flying-Saucers-are-Real_5883",
+ "title": "The Flying Saucers Are Real",
+ "catalog_title": "Flying Saucers Are Real, The",
+ "author": "Donald E. Keyhoe",
+ "year": 1950,
+ "section": "extraterrestrial",
+ "start": "https://www.gutenberg.org/ebooks/5883",
+ "basis": "Public domain in the USA because its copyright was not renewed (as stated by both sacred-texts.com and Project Gutenberg). It may still be under copyright in some other countries.",
+ "edition": "Fawcett Publications, New York, 1950; transcribed by John B. Hare at sacred-texts.com, 2002",
+ "credits": [
+  "This eBook was supplied by John B. Hare and Sacred-Texts.com."
+ ],
+ "fetched": "2026-12-21",
+ "check": "44,150 words here against 44,253 in Project Gutenberg's plain-text edition (99.8%); the last words match. The small difference is production notes, illustration labels and page numbers.",
+ "mentions_gutenberg": [],
+ "pages": [
+  {
+   "file": "001.html",
+   "title": "Title page",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "002.html",
+   "title": "Author's Note",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "003.html",
+   "title": "Chapter I",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "004.html",
+   "title": "Chapter II",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "005.html",
+   "title": "Chapter III",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "006.html",
+   "title": "Chapter IV",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "007.html",
+   "title": "Chapter V",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "008.html",
+   "title": "Chapter VI",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "009.html",
+   "title": "Chapter VII",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "010.html",
+   "title": "Chapter VIII",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "011.html",
+   "title": "Chapter IX",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "012.html",
+   "title": "Chapter X",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "013.html",
+   "title": "Chapter XI",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "014.html",
+   "title": "Chapter XII",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "015.html",
+   "title": "Chapter XIII",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "016.html",
+   "title": "Chapter XIV",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "017.html",
+   "title": "Chapter XV",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "018.html",
+   "title": "Chapter XVI",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "019.html",
+   "title": "Chapter XVII",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "020.html",
+   "title": "Chapter XVIII",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "021.html",
+   "title": "Chapter XIX",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  },
+  {
+   "file": "022.html",
+   "title": "Chapter XX",
+   "source": "https://www.gutenberg.org/ebooks/5883"
+  }
+ ]
+}

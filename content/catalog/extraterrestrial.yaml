@@ -29,7 +29,8 @@ works:
     tradition: [Greek, Satire, Science fiction]
     kind: translation
     url: https://duckduckgo.com/?q=site%3Asacred-texts.com+%22A+True+Story%22+Lucian
-    note: A parody of travellers' tales in which a ship is carried to the Moon and its crew is caught up in a war between the kings of the Moon and the Sun. Often called the earliest surviving work of science fiction. The Greek with an English translation is at sacred-texts.com.
+    full_text: lucian-true-story
+    note: A parody of travellers' tales in which a ship is carried to the Moon and its crew is caught up in a war between the kings of the Moon and the Sun. Often called the earliest surviving work of science fiction. The Greek with an English translation is at sacred-texts.com; Francis Hickes's 1634 English translation can be read in full here.
   - title: De l'infinito, universo e mondi
     author: Giordano Bruno
     date: "1584"
@@ -46,8 +47,9 @@ works:
     language: Latin, in translation
     tradition: [Swedenborgianism, Contact claims]
     kind: translation
-    translator: John Whitehead (1892)
+    translator: John Whitehead (1892); the full text here is the Swedenborg Society's translation (1860)
     url: https://sacred-texts.com/swd/eiu/eiu00.htm
+    full_text: earths-in-the-universe
     note: Swedenborg's account of conversations with spirits from Mercury, Jupiter, Mars, Saturn, Venus, the Moon and five earths beyond the solar system.
   - title: From the Closed World to the Infinite Universe
     author: Alexandre Koyré
@@ -68,6 +70,7 @@ works:
     kind: study
     translator: Daniel B. Vermilye (1900)
     url: https://www.sacred-texts.com/ufo/ipm/index.htm
+    full_text: india-to-planet-mars
     note: A Geneva psychologist's sympathetic but sceptical study of the medium Hélène Smith and her "Martian" language. A founding text of the psychology of mediumship.
   - title: The Flying Saucers Are Real
     author: Donald E. Keyhoe
@@ -77,6 +80,7 @@ works:
     tradition: [UFOs and UAP]
     kind: primary
     url: https://sacred-texts.com/ufo/fsar/fsar00.htm
+    full_text: flying-saucers-are-real
     note: The bestseller that argued the saucers were interplanetary and the Air Force was hiding it. Public domain in the US because its copyright was not renewed.
   - title: The Report on Unidentified Flying Objects
     author: Edward J. Ruppelt
@@ -86,7 +90,8 @@ works:
     tradition: [UFOs and UAP, Government investigations]
     kind: primary
     url: https://neonvagabond.xyz/mirrors/sacred-texts/ufo/rufo/rufo00.htm
-    note: An insider's history by a former head of the Air Force investigation. Mirror of the sacred-texts.com edition.
+    full_text: report-on-ufos
+    note: An insider's history by a former head of the Air Force investigation (Project Blue Book). The link goes to a mirror of the sacred-texts.com edition.
   - title: The UFO collection at sacred-texts.com
     author: Internet Sacred Text Archive
     language: English

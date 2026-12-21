@@ -161,11 +161,15 @@
   var rnd = document.getElementById("random-text");
   if (rnd) rnd.addEventListener("click", function (ev) {
     ev.preventDefault();
+    rnd.classList.add("rolling");
     loadIndex(function (d) {
       var a = d.filter(function (e) { return e.k === "archive"; });
       if (a.length) location.href = root + a[Math.floor(Math.random() * a.length)].u;
+      else rnd.classList.remove("rolling");
     });
+    setTimeout(function () { rnd.classList.remove("rolling"); }, 6000);
   });
+  if (rnd) window.addEventListener("pageshow", function () { rnd.classList.remove("rolling"); });
 
   // ---------------------------------------------------------------- shelf: saved texts and reading progress
   function getJ(k) { try { return JSON.parse(store(k) || "{}") || {}; } catch (e) { return {}; } }

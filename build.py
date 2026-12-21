@@ -259,7 +259,7 @@ def text_card(site, t, r):
 </article>"""
 
 
-def work_row(w):
+def work_row(w, r=""):
     kinds = {"primary": "Original text", "translation": "Translation", "edition": "Critical edition",
              "study": "Study", "collection": "Collection", "archive": "Archive", "report": "Report"}
     k = kinds.get(w.get("kind", ""), w.get("kind", ""))
@@ -267,6 +267,8 @@ def work_row(w):
                                    esc(w.get("language", "")), esc(k)] if x)
     trans = f'<span class="w-tr">Translation: {esc(w["translator"])}</span>' if w.get("translator") else ""
     note = f'<p class="w-note">{esc(w["note"])}</p>' if w.get("note") else ""
+    if w.get("full_text"):
+        note += f'<a class="w-full" href="{r}mirror/{esc(w["full_text"])}/index.html">Read the full text here →</a>'
     trad = " ".join(esc(x) for x in w["traditions"])
     hay = " ".join(str(w.get(k_, "")) for k_ in ("title", "author", "note", "translator", "language")) + " " + trad
     return f"""<li class="work" data-sec="{esc(w.get('section', ''))}" data-hay="{esc(hay.lower())}">
@@ -376,7 +378,7 @@ def text_page(site, t, sec, works_by_trad):
         if key in seen:
             continue
         seen.add(key)
-        rel_items.append(work_row(w))
+        rel_items.append(work_row(w, r))
     rel_html = ""
     if rel_items:
         rel_html = (f'<section class="srcs"><h2>More from the Library</h2>'
@@ -464,7 +466,7 @@ def build():
         for w in sw:
             wg.setdefault(w["traditions"][0] if w["traditions"] else "Other", []).append(w)
         w_html = "".join(
-            f'<h3>{esc(g)}</h3><ul class="works">{"".join(work_row(w) for w in items)}</ul>'
+            f'<h3>{esc(g)}</h3><ul class="works">{"".join(work_row(w, r) for w in items)}</ul>'
             for g, items in sorted(wg.items()))
         body = f"""<nav class="crumbs"><a href="{r}index.html">Home</a></nav>
 <header class="sec-h"><span class="sec-g">{esc(s['glyph'])}</span><h1>{esc(s['title'])}</h1><p class="lede">{esc(s['blurb'])}</p>
@@ -485,7 +487,7 @@ def build():
         body = f"""<nav class="crumbs"><a href="{r}index.html">Home</a> › <a href="{r}traditions/index.html">Traditions</a></nav>
 <h1>{esc(trad)}</h1>
 {'<h2 class="band">In the archive</h2><div class="cards">' + ''.join(text_card(site, t, r) for t in tt) + '</div>' if tt else ''}
-{'<h2 class="band">In the Library</h2><ul class="works">' + ''.join(work_row(w) for w in ww) + '</ul>' if ww else ''}"""
+{'<h2 class="band">In the Library</h2><ul class="works">' + ''.join(work_row(w, r) for w in ww) + '</ul>' if ww else ''}"""
         (OUT / "traditions" / f"{slugify(trad)}.html").write_text(
             page(site, title=trad, body=body, depth=1), encoding="utf-8")
     counts = {trad: (sum(trad in t["traditions"] for t in texts), len(works_by_trad.get(trad, []))) for trad in all_trads}
@@ -514,7 +516,7 @@ def build():
         f'<p class="w-note">{esc(l.get("note", ""))}</p></li>' for l in libraries)
     sec_btns = "".join(f'<button type="button" data-filter="{s["slug"]}">{esc(s["title"])}</button>' for s in site["sections"])
     body = f"""<h1>Library</h1>
-<p class="lede">Reliable editions and translations held elsewhere: university projects, national libraries and long-running scholarly archives. Everything here is free to read online. See also <a href="sacred-texts.html">the sacred-texts.com collection, classified</a>.</p>
+<p class="lede">Reliable editions and translations held elsewhere: university projects, national libraries and long-running scholarly archives. Everything here is free to read online. See also <a href="sacred-texts.html">the sacred-texts.com collection, classified</a>, and the <a href="mirror/index.html">full-text books</a> you can read here from start to finish.</p>
 <div class="filter">
   <input type="search" id="lib-q" placeholder="Filter by title, author, tradition, language…" aria-label="Filter the library">
   <div class="filter-b" role="group" aria-label="Section"><button type="button" data-filter="" aria-pressed="true">All</button>{sec_btns}</div>
@@ -607,7 +609,8 @@ def build():
 <h1>{esc(site['tagline'])}</h1>
 <p class="lede">{esc(site['description'])}</p>
 <form class="hero-s" action="search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the archive…" aria-label="Search the archive"><button type="submit">Search</button></form>
-<p class="muted">{len(texts)} texts in {len(langs)} original languages · {len(works)} works in the Library · {len(all_trads)} traditions · <a href="#" id="random-text">open a random text</a></p>
+<p class="random-row"><a href="search.html" id="random-text" class="random-btn"><span class="random-die" aria-hidden="true">⚄</span><span><strong>Open a random text</strong><small>Not sure where to start? Let chance pick one.</small></span></a></p>
+<p class="muted">{len(texts)} texts in {len(langs)} original languages · {len(works)} works in the Library · {len(all_trads)} traditions</p>
 </section>
 <div class="sec-grid">{sec_cards}</div>
 <h2 class="band">Start here</h2>

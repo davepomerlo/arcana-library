@@ -1,0 +1,92 @@
+{
+ "id": "india-to-planet-mars",
+ "source": "gutenberg",
+ "ebook": 63092,
+ "repo": "GITenberg/From-India-to-the-planet-Mars-A-study-of-a-case-of-somnambulism-with-glossolalia_63092",
+ "title": "From India to the Planet Mars",
+ "catalog_title": "From India to the Planet Mars",
+ "author": "Théodore Flournoy, tr. Daniel B. Vermilye",
+ "year": 1900,
+ "section": "extraterrestrial",
+ "start": "https://www.gutenberg.org/ebooks/63092",
+ "basis": "Published 1900; public domain by age.",
+ "edition": "Harper & Brothers, New York and London, 1900 (English translation of Des Indes à la planète Mars, 1900)",
+ "credits": [
+  "Produced by MFR, Les Galloway and the Online Distributed Proofreading Team at https://www.pgdp.net (This file was produced from images generously made available by The Internet Archive)"
+ ],
+ "fetched": "2026-12-21",
+ "check": "90,200 words here against 90,266 in Project Gutenberg's plain-text edition (99.9%); the last words match. The small difference is production notes, illustration labels and page numbers.",
+ "mentions_gutenberg": [],
+ "pages": [
+  {
+   "file": "001.html",
+   "title": "Title page",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "002.html",
+   "title": "Contents",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "003.html",
+   "title": "Translator’s Preface",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "004.html",
+   "title": "Chapter I · Introduction",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "005.html",
+   "title": "Chapter II · Childhood and Youth of Mlle. Smith",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "006.html",
+   "title": "Chapter III · Mlle. Smith Since Her Initiation into Spiritism",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "007.html",
+   "title": "Chapter IV · The Personality of Leopold",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "008.html",
+   "title": "Chapter V · The Martian Cycle",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "009.html",
+   "title": "Chapter VI · The Martian Cycle (Continued)—the Martian Language",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "010.html",
+   "title": "Chapter VII · The Martian Cycle (Concluded) —The Ultra-Martian",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "011.html",
+   "title": "Chapter VIII · The Hindoo Cycle",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "012.html",
+   "title": "Chapter IX · The Royal Cycle",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "013.html",
+   "title": "Chapter X · Supernormal Appearances",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  },
+  {
+   "file": "014.html",
+   "title": "Chapter XI · Conclusion",
+   "source": "https://www.gutenberg.org/ebooks/63092"
+  }
+ ]
+}

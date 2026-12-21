@@ -309,6 +309,7 @@ def main():
     args = ap.parse_args()
     OUT = Path(args.out)
     books = yaml.safe_load(Path(args.list).read_text("utf-8"))["books"]
+    books = [b for b in books if b.get("source", "sacred-texts") == "sacred-texts"]   # others: tools/import_gutenberg.py
     if args.only:
         books = [b for b in books if b["id"] == args.only]
     OUT.mkdir(parents=True, exist_ok=True)

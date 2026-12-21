@@ -186,7 +186,7 @@ def run(b, site, texts, works, libraries, secs):
     st_rows = _st.load()
     import mirror_pages as _mp
     mirrored = _mp.run(b, site, secs)
-    local_copy = {m["title"]: f'mirror/{m["id"]}/index.html' for m in mirrored}
+    local_copy = {m.get("catalog_title", m["title"]): f'mirror/{m["id"]}/index.html' for m in mirrored if m.get("catalog_title", m["title"])}
     by_subj: dict[str, list] = {}
     for r_ in st_rows:
         by_subj.setdefault(r_["subject"], []).append(r_)
@@ -207,7 +207,7 @@ def run(b, site, texts, works, libraries, secs):
     body = f"""<p class="kicker">Library · Partner collection</p>
 <h1>The sacred-texts.com collection, classified</h1>
 <p class="lede">The Internet Sacred Text Archive, founded by John Bruno Hare, holds more than 1,700 public-domain books on religion, myth, folklore and the esoteric. This page sorts the {len(st_rows):,} titles in its index into {len(order)} subjects and the matching sections of this archive, so you can find them alongside our own texts.</p>
-<div class="note"><p><strong>Linked, not copied.</strong> Each title opens a web search limited to sacred-texts.com, because its page addresses cannot be predicted from the title. The archive's texts are believed to be in the US public domain, and its terms allow non-commercial copies that keep the attribution notice and link back. We planned to <a href="mirror/index.html">mirror a few books in full</a> on that basis{(' (' + str(len(mirrored)) + ' so far, marked “read here”)') if mirrored else ''}, but the site refuses automated downloads from GitHub's servers, so for now everything is linked. The title list comes from the archive's <a href="https://sacred-texts.com/cdshop/dvd90/titl90.htm" rel="noopener">alphabetical index</a>; to support it, buy the archive on <a href="https://sacred-texts.com/cdshop/index.htm" rel="noopener">DVD or USB</a>. The subjects are assigned by keyword rules (<code>tools/sacred_texts.py</code>) and may misplace a few titles: corrections are welcome.</p></div>
+<div class="note"><p><strong>Mostly linked; a few books copied in full.</strong> Each title opens a web search limited to sacred-texts.com, because its page addresses cannot be predicted from the title. The archive's texts are believed to be in the US public domain. We planned to copy a few books from it, but it refuses automated downloads from GitHub's servers, so {('the ' + str(len(mirrored)) + ' books marked “read here” are') if mirrored else 'the books we want in full will be'} in our <a href="mirror/index.html">full-text section</a>, taken from Project Gutenberg instead. The title list comes from the archive's <a href="https://sacred-texts.com/cdshop/dvd90/titl90.htm" rel="noopener">alphabetical index</a>; to support it, buy the archive on <a href="https://sacred-texts.com/cdshop/index.htm" rel="noopener">DVD or USB</a>. The subjects are assigned by keyword rules (<code>tools/sacred_texts.py</code>) and may misplace a few titles: corrections are welcome.</p></div>
 <div class="filter">
   <input type="search" id="lib-q" placeholder="Filter titles…" aria-label="Filter the titles">
   <div class="filter-b" role="group" aria-label="Section"><button type="button" data-filter="" aria-pressed="true">All</button>{sec_btns}<button type="button" data-filter="general">General</button></div>
@@ -224,8 +224,8 @@ def run(b, site, texts, works, libraries, secs):
                     "x": secs.get(x["section"], {}).get("title", ""), "k": "library", "g": x["subject"] + " sacred-texts",
                     "b": "", "l": "", "y": None, "a": "", "st": "", "th": [], "sc": x["section"]})
     for m in mirrored:
-        idx.append({"t": m["title"], "o": "", "u": f'mirror/{m["id"]}/index.html', "s": f"Full text mirrored from sacred-texts.com · {m.get('author') or ''}",
-                    "x": secs.get(m.get("section"), {}).get("title", ""), "k": "archive", "g": "sacred-texts mirror " + (m.get("author") or ""),
+        idx.append({"t": m["title"], "o": "", "u": f'mirror/{m["id"]}/index.html', "s": f"Full text ({'from Project Gutenberg' if m.get('source') == 'gutenberg' else 'mirrored from sacred-texts.com'}) · {m.get('author') or ''}",
+                    "x": secs.get(m.get("section"), {}).get("title", ""), "k": "archive", "g": "full text book " + (m.get("author") or ""),
                     "b": "", "l": "English", "y": m.get("year"), "a": "", "st": "", "th": [], "sc": m.get("section") or ""})
     si.write_text(json.dumps(idx, ensure_ascii=False), encoding="utf-8")
 

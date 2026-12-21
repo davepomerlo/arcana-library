@@ -43,6 +43,10 @@ sources:
 Nothing in this guide is evidence that extraterrestrials have contacted anyone, and nothing in it is meant to mock the people involved. Many of them were sincere; some were investigated carefully by sympathetic scholars. What the cases share is that the "contact" happened in visions, trances, private meetings or interpretations of old images, and left nothing that others could check. The [official investigations](official-uap-investigations-guide.html) and the [scientific search for life](search-for-life-guide.html) are covered in separate guides.
 :::
 
+::: note Read the books in full
+Five of the books discussed here can be read complete in this archive's [full-text section](../mirror/index.html): Swedenborg's [*Earths in the Universe*](../mirror/earths-in-the-universe/index.html), Flournoy's [*From India to the Planet Mars*](../mirror/india-to-planet-mars/index.html), Keyhoe's [*The Flying Saucers Are Real*](../mirror/flying-saucers-are-real/index.html) and Ruppelt's [*Report on Unidentified Flying Objects*](../mirror/report-on-ufos/index.html), plus Lucian's [*True History*](../mirror/lucian-true-story/index.html), the ancient parody of a voyage to the Moon. The copies come from Project Gutenberg.
+:::
+
 ## The visionary: Swedenborg's *Earths in the Universe* (1758)
 
 The Swedish scientist and mystic **Emanuel Swedenborg** wrote that his inner senses had been opened so that he could speak with spirits and angels — not only those of this earth but those of other worlds, sometimes for a day, sometimes for weeks or months. In *Earths in the Universe* he describes in turn the spirits and inhabitants of Mercury, Jupiter, Mars, Saturn, Venus and the Moon, and of five earths "in the starry heaven" beyond the solar system. His argument for their existence is partly astronomical (the starry heaven is so immense that it would be absurd for it to be empty) and partly theological (the universe exists so that there can be a human race, and so a heaven). The planets he lists are the ones known in his day; Uranus, discovered in 1781, is absent.

@@ -1,0 +1,42 @@
+{
+ "id": "lucian-true-story",
+ "source": "gutenberg",
+ "ebook": 45858,
+ "repo": "GITenberg/Lucian-s-True-History_45858",
+ "title": "Lucian's True History",
+ "catalog_title": "",
+ "author": "Lucian of Samosata, tr. Francis Hickes",
+ "year": 170,
+ "section": "extraterrestrial",
+ "start": "https://www.gutenberg.org/ebooks/45858",
+ "basis": "Greek text of the 2nd century CE; Hickes's translation was printed in 1634 and this edition in 1894/1902, so it is public domain by age.",
+ "edition": "Francis Hickes's translation (first printed 1634), with an introduction by Charles Whibley and illustrations by William Strang, J. B. Clark and Aubrey Beardsley; A. H. Bullen, London, 1902 (first issued 1894)",
+ "credits": [
+  "Produced by Marc D'Hooghe at http://www.freeliterature.org (Images generously made available by the Internet Archive)"
+ ],
+ "fetched": "2026-12-21",
+ "check": "15,810 words here against 15,850 in Project Gutenberg's plain-text edition (99.7%); the last words match. The small difference is production notes, illustration labels and page numbers.",
+ "mentions_gutenberg": [],
+ "pages": [
+  {
+   "file": "001.html",
+   "title": "Title page",
+   "source": "https://www.gutenberg.org/ebooks/45858"
+  },
+  {
+   "file": "002.html",
+   "title": "Introduction",
+   "source": "https://www.gutenberg.org/ebooks/45858"
+  },
+  {
+   "file": "003.html",
+   "title": "His True History",
+   "source": "https://www.gutenberg.org/ebooks/45858"
+  },
+  {
+   "file": "004.html",
+   "title": "The Second Book",
+   "source": "https://www.gutenberg.org/ebooks/45858"
+  }
+ ]
+}

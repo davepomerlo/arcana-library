@@ -1,0 +1,132 @@
+{
+ "id": "report-on-ufos",
+ "source": "gutenberg",
+ "ebook": 17346,
+ "repo": "GITenberg/The-Report-on-Unidentified-Flying-Objects_17346",
+ "title": "The Report on Unidentified Flying Objects",
+ "catalog_title": "Report on Unidentified Flying Objects, The",
+ "author": "Edward J. Ruppelt",
+ "year": 1956,
+ "section": "extraterrestrial",
+ "start": "https://www.gutenberg.org/ebooks/17346",
+ "basis": "Public domain in the USA because its copyright was not renewed (as stated by both sacred-texts.com and Project Gutenberg). It may still be under copyright in some other countries.",
+ "edition": "Doubleday, Garden City NY, 1956",
+ "credits": [
+  "Produced by The Blue Book Archive"
+ ],
+ "fetched": "2026-12-21",
+ "check": "104,083 words here against 104,092 in Project Gutenberg's plain-text edition (100.0%); the last words match. The small difference is production notes, illustration labels and page numbers.",
+ "mentions_gutenberg": [],
+ "pages": [
+  {
+   "file": "001.html",
+   "title": "Title page",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "002.html",
+   "title": "Foreword",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "003.html",
+   "title": "Chapter One · Project Blue Book and the UFO Story",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "004.html",
+   "title": "Chapter Two · The Era of Confusion Begins",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "005.html",
+   "title": "Chapter Three · The Classics",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "006.html",
+   "title": "Chapter Four · Green Fireballs, Project Twinkle, Little Lights, and Grudge",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "007.html",
+   "title": "Chapter Five · The Dark Ages",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "008.html",
+   "title": "Chapter Six · The Presses Roll--The Air Force Shrugs",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "009.html",
+   "title": "Chapter Seven · The Pentagon Rumbles",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "010.html",
+   "title": "Chapter Eight · The Lubbock Lights, Unabridged",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "011.html",
+   "title": "Chapter Nine · The New Project Grudge",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "012.html",
+   "title": "Chapter Ten · Project Blue Book and the Big Build-Up",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "013.html",
+   "title": "Chapter Eleven · The Big Flap",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "014.html",
+   "title": "Chapter Twelve · The Washington Merry-Go-Round",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "015.html",
+   "title": "Chapter Thirteen · Hoax or Horror?",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "016.html",
+   "title": "Chapter Fourteen · Digesting the Data",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "017.html",
+   "title": "Chapter Fifteen · The Radiation Story",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "018.html",
+   "title": "Chapter Sixteen · The Hierarchy Ponders",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "019.html",
+   "title": "Chapter Seventeen · What Are UFO's?",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "020.html",
+   "title": "Chapter Eighteen · And They're Still Flying",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "021.html",
+   "title": "Chapter Nineteen · Off They Go into the Wild Blue Yonder",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  },
+  {
+   "file": "022.html",
+   "title": "Chapter Twenty · Do They or Don't They?",
+   "source": "https://www.gutenberg.org/ebooks/17346"
+  }
+ ]
+}

@@ -18,6 +18,18 @@
 #           (the downloader then follows the "Next" links)
 #   section the Arcana section the book belongs to
 #   basis   why the book is in the public domain, as stated by sacred-texts.com or by its date
+#
+# Books with `source: gutenberg` come from Project Gutenberg instead (sacred-texts.com refuses
+# downloads from GitHub's servers). tools/import_gutenberg.py fetches them from their GITenberg
+# mirror on GitHub and removes Project Gutenberg's header, footer and licence, which its licence
+# allows for books that are public domain in the US. Extra fields for those:
+#   gutenberg  the Project Gutenberg ebook number
+#   repo       the GITenberg repository (owner/name)
+#   file       the file inside it to import (HTML preferred, plain text if that is all there is)
+#   split      the heading tag(s) that start a chapter (for HTML), or a regular expression
+#              matching a whole chapter-heading paragraph (for plain text)
+#   display_title, edition   shown on the reading pages
+#   catalog_title  the title to match in the sacred-texts catalogue ("" for no match)
 books:
   - id: india-to-planet-mars
     title: From India to the Planet Mars
@@ -26,34 +38,69 @@ books:
     start: [https://sacred-texts.com/ufo/ipm/index.htm]
     section: extraterrestrial
     basis: Published 1900; public domain by age.
+    source: gutenberg
+    gutenberg: 63092
+    repo: GITenberg/From-India-to-the-planet-Mars-A-study-of-a-case-of-somnambulism-with-glossolalia_63092
+    file: 63092-h/63092-h.htm
+    split: [h2]
+    edition: Harper & Brothers, New York and London, 1900 (English translation of Des Indes à la planète Mars, 1900)
   - id: earths-in-the-universe
     title: Earths in the Universe
-    author: Emanuel Swedenborg, tr. John Whitehead
-    year: 1892
+    author: Emanuel Swedenborg (Swedenborg Society translation)
+    year: 1758
     start: [https://sacred-texts.com/swd/eiu/index.htm, https://sacred-texts.com/swd/eiu/eiu00.htm]
     section: extraterrestrial
-    basis: Written 1758, translation published 1892; public domain by age.
+    basis: Written in Latin in 1758; the English translation was first issued in 1860. Project Gutenberg lists it as public domain in the USA.
+    source: gutenberg
+    gutenberg: 16044
+    repo: GITenberg/Earths-In-Our-Solar-System-Which-Are-Called-Planets-and-Earths-In-The-Starry-Heaven-Their-Inh__16044
+    file: 16044-h/16044-h.htm
+    split: [h2]
+    display_title: Earths in Our Solar System … and Earths in the Starry Heaven
+    edition: Swedenborg Society translation, first issued 1860; this text is from the Society's 1962 reprint
   - id: lucian-true-story
     title: "True Story: Parallel English/Greek, A"
-    author: Lucian of Samosata
+    author: Lucian of Samosata, tr. Francis Hickes
     year: 170
     start: [https://sacred-texts.com/cla/luc/true/index.htm, https://sacred-texts.com/cla/luc/true/tru00.htm, https://sacred-texts.com/cla/luc/true/tru01.htm]
     section: extraterrestrial
-    basis: Greek text of the 2nd century CE; the downloader records the translator and date from the archive's attribution line. Check that the translation was published before 1931 before making the copy public.
+    basis: Greek text of the 2nd century CE; Hickes's translation was printed in 1634 and this edition in 1894/1902, so it is public domain by age.
+    source: gutenberg
+    gutenberg: 45858
+    repo: GITenberg/Lucian-s-True-History_45858
+    file: 45858-h/45858-h.htm
+    split: [h4]
+    display_title: Lucian's True History
+    catalog_title: ""    # the archive's catalogue entry is a different (parallel Greek/English) edition
+    edition: Francis Hickes's translation (first printed 1634), with an introduction by Charles Whibley and illustrations by William Strang, J. B. Clark and Aubrey Beardsley; A. H. Bullen, London, 1902 (first issued 1894)
   - id: flying-saucers-are-real
     title: Flying Saucers Are Real, The
     author: Donald E. Keyhoe
     year: 1950
     start: [https://sacred-texts.com/ufo/fsar/index.htm, https://sacred-texts.com/ufo/fsar/fsar00.htm]
     section: extraterrestrial
-    basis: sacred-texts.com states it is in the US public domain because its copyright was not renewed.
+    basis: Public domain in the USA because its copyright was not renewed (as stated by both sacred-texts.com and Project Gutenberg). It may still be under copyright in some other countries.
+    source: gutenberg
+    gutenberg: 5883
+    repo: GITenberg/The-Flying-Saucers-are-Real_5883
+    file: 5883-h/5883-h.htm
+    split: [h1]
+    display_title: The Flying Saucers Are Real
+    edition: Fawcett Publications, New York, 1950; transcribed by John B. Hare at sacred-texts.com, 2002
   - id: report-on-ufos
     title: Report on Unidentified Flying Objects, The
     author: Edward J. Ruppelt
     year: 1956
     start: [https://sacred-texts.com/ufo/rufo/index.htm, https://sacred-texts.com/ufo/rufo/rufo00.htm]
     section: extraterrestrial
-    basis: sacred-texts.com states it is in the US public domain because its copyright was not renewed.
+    basis: Public domain in the USA because its copyright was not renewed (as stated by both sacred-texts.com and Project Gutenberg). It may still be under copyright in some other countries.
+    source: gutenberg
+    gutenberg: 17346
+    repo: GITenberg/The-Report-on-Unidentified-Flying-Objects_17346
+    file: 17346.txt
+    split: "Foreword|CHAPTER [A-Z]+(-[A-Z]+)?"
+    display_title: The Report on Unidentified Flying Objects
+    edition: Doubleday, Garden City NY, 1956
   - id: secret-of-the-saucers
     title: Secret of the Saucers, The
     author: Orfeo Angelucci
@@ -64,7 +111,7 @@ books:
   - id: other-tongues-other-flesh
     title: Other Tongues--Other Flesh
     author: George Hunt Williamson
-    year: 1957
+    year: 1953
     start: [https://sacred-texts.com/ufo/otof/index.htm, https://sacred-texts.com/ufo/otof/otof00.htm]
     section: extraterrestrial
-    basis: Hosted by sacred-texts.com as a US public-domain text (copyright not renewed); the downloader records the archive's own statement.
+    basis: sacred-texts.com says it is public domain in the US because it was never registered for copyright, but not in countries where copyright runs from the author's death (Williamson died in 1986).
