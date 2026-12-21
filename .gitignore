@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+apps/*/www/
+apps/*/node_modules/
+apps/*/dist/
+apps/mobile/android/
+apps/*/package-lock.json
+apps/mobile/*.p12

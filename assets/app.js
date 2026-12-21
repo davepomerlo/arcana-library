@@ -294,10 +294,19 @@
 
   // ---------------------------------------------------------------- installable app: service worker and offline status
   var ns = document.getElementById("net-status");
-  var showNet = function () { if (!ns) return; ns.hidden = navigator.onLine; ns.textContent = navigator.onLine ? "" : "You are offline — reading from the copy stored on this device."; };
+  var showNet = function () { if (!ns) return; ns.hidden = navigator.onLine; if (!navigator.onLine && !ns.textContent) ns.textContent = "You are offline — reading from the copy stored on this device."; };
   window.addEventListener("online", showNet); window.addEventListener("offline", showNet); showNet();
-  var okSW = "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost");
-  if (okSW) {
+  // inside the Android app (Capacitor) or the desktop app (Electron, arcana:// pages) everything is
+  // already on the device, so no service worker is needed
+  var inApp = !!window.Capacitor || location.protocol === "arcana:";
+  if (inApp) {
+    document.documentElement.classList.add("in-app");
+    if (ns) { ns.textContent = "You are offline. The whole library is inside this app; only links to other sites need the internet."; showNet(); }
+  }
+  var okSW = !inApp && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost");
+  if (inApp) {
+    var os3 = document.getElementById("offline-state"); if (os3) os3.textContent = "You are using the app: every text is stored inside it and works offline.";
+  } else if (okSW) {
     try {
       navigator.serviceWorker.register(root + "sw.js").then(function () {
         var os = document.getElementById("offline-state");

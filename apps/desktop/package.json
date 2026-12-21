@@ -1,0 +1,53 @@
+{
+  "name": "arcana-library",
+  "productName": "Arcana Library",
+  "version": "1.0.0",
+  "description": "An open archive of sacred and ancient texts, philosophy, esoterica and the anomalous, in the original and in translation.",
+  "homepage": "https://davepomerlo.github.io/arcana-library/",
+  "author": { "name": "davepomerlo", "email": "davepomerlo@users.noreply.github.com" },
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.github.davepomerlo.arcana",
+    "productName": "Arcana Library",
+    "copyright": "Code MIT; texts and translations as stated on each page",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "icon.png", "package.json"],
+    "extraResources": [{ "from": "www", "to": "www" }],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "artifactName": "Arcana-Library-Setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Arcana Library"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "category": "public.app-category.reference",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "Arcana-Library-mac.${ext}"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "synopsis": "Sacred texts, philosophy and esoterica, offline",
+      "artifactName": "Arcana-Library-linux.${ext}"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.davepomerlo.arcana",
+  "appName": "Arcana Library",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f5efe3"
+  }
+}

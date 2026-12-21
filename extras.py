@@ -300,6 +300,39 @@ def run(b, site, texts, works, libraries, secs):
 <p class="muted">Citation details are also in <a href="{esc(repo)}/blob/main/CITATION.cff" rel="noopener">CITATION.cff</a>, which GitHub and Zotero read automatically.</p>"""
     (OUT / "data.html").write_text(page(site, title="Download the data", body=body, depth=0), encoding="utf-8")
 
+    # ------------------------------------------------------------------ app downloads
+    dl = site.get("repo_url", "").rstrip("/") + "/releases/latest/download/"
+    rel = site.get("repo_url", "").rstrip("/") + "/releases/tag/app-latest"
+    cards = [
+        ("main", "Android", "Arcana-Library.apk", "For phones and tablets (Android 7 or newer). About 20 MB."),
+        ("", "Windows", "Arcana-Library-Setup.exe", "Installer for Windows 10 and 11, with a Start-menu and desktop icon."),
+        ("", "Mac", "Arcana-Library-mac.dmg", "For Intel and Apple-silicon Macs. Drag the app into Applications."),
+        ("", "Linux", "Arcana-Library-linux.AppImage", "Runs on most distributions; a .deb package is on the release page."),
+    ]
+    card_html = "".join(f'<a class="dl-card {c}" href="{esc(dl + f)}"><strong>{esc(n)}</strong><span>{esc(d)}</span></a>' for c, n, f, d in cards)
+    body = f"""<p class="kicker">Apps</p>
+<h1>Get the Arcana Library app</h1>
+<p class="lede">The whole library — every text, translation, guide, the Library catalogue and the full-text books — in one app that works without an internet connection. Links to other websites still open in your browser.</p>
+<div class="dl-grid">{card_html}</div>
+<p class="muted">Each app is rebuilt automatically every time the archive changes, so downloading again gets you the newest texts. All files are on the <a href="{esc(rel)}" rel="noopener">release page</a>. The apps are free and collect nothing.</p>
+<h2>Installing</h2>
+<h3>Android</h3>
+<ol>
+<li>Download <strong>Arcana-Library.apk</strong> on your phone and tap it when the download finishes.</li>
+<li>Android will ask whether to allow your browser to install apps. Turn on <em>Allow from this source</em>, go back and tap <em>Install</em>. (The app is not in the Play Store, which is why Android asks.)</li>
+<li>To update later, download and install the new file the same way. If Android says the app “conflicts with an existing package”, uninstall the old version first (this happens only until the builds use a permanent signing key).</li>
+</ol>
+<h3>Windows</h3>
+<p>Run <strong>Arcana-Library-Setup.exe</strong>. Because the installer is not signed with a paid certificate, Windows SmartScreen may say it “protected your PC”: choose <em>More info</em> → <em>Run anyway</em>.</p>
+<h3>Mac</h3>
+<p>Open the .dmg and drag the app to Applications. The first time, right-click (or Control-click) the app and choose <em>Open</em>, then <em>Open</em> again: the app is not notarised by Apple, so a normal double-click is refused the first time.</p>
+<h3>Linux</h3>
+<p>Make the AppImage executable (<code>chmod +x Arcana-Library-linux.AppImage</code>) and run it, or install the .deb from the release page. If the AppImage will not start on a recent Ubuntu (which restricts the browser sandbox it uses), install the .deb instead.</p>
+<h2>Or install the web app</h2>
+<p>Without downloading anything, you can also install this site from your browser: in Chrome or Edge choose <em>Install app</em> (on Android: menu → <em>Add to home screen</em> → <em>Install</em>). It then opens in its own window and stores the texts for offline reading as you use it.</p>
+<p class="muted">How the apps are made: the Android app wraps the site with Capacitor and the desktop apps with Electron; the build is in <code>.github/workflows/apps.yml</code> and the app code in <code>apps/</code>.</p>"""
+    (OUT / "app.html").write_text(page(site, title="Get the app", body=body, depth=0), encoding="utf-8")
+
     # ------------------------------------------------------------------ research feed
     feed_p = ROOT / "data" / "new-scholarship.json"
     feed = json.loads(feed_p.read_text(encoding="utf-8")) if feed_p.exists() else {}

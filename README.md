@@ -15,7 +15,7 @@ It is a static website: plain Markdown files go in, a fast, searchable site come
 | **Channelling tracker** | A weekly GitHub Action records new L/L Research transcripts (links and Wayback Machine snapshots only, since the material is copyright) |
 | **Reading** | Side-by-side, translation-only or original-only reading; romanization toggle; read-aloud with the device's own voice; save texts to “My shelf” and resume where you stopped; cuneiform and hieroglyph samples in bundled Noto fonts |
 | **Finding** | Full-text search in every language with filters by section, language, region, era, theme and checking status; 22 cross-cultural theme pages (cosmic egg, sky and earth pulled apart, world from a body…); world map with a time slider; timeline; tradition pages |
-| **App** | Installable on phones and computers and readable offline after the first visit (web app manifest and service worker) |
+| **App** | Standalone apps for Android (Capacitor), Windows, macOS and Linux (Electron), each with the whole archive inside so it works offline; built by `.github/workflows/apps.yml` on every content change and attached to the [app-latest release](https://github.com/davepomerlo/arcana-library/releases/tag/app-latest) (download page: `app.html`). The website itself is also installable as a web app and readable offline after the first visit (manifest and service worker) |
 | **Open data** | `data/texts.json` and `.csv` (every text, its metadata and each original/translation passage), Library JSON/CSV, `CITATION.cff` and Zenodo metadata for a DOI |
 | **Quality** | “Suggest a correction or source” form on every page (GitHub issue forms), named language reviewers and an “expert reviewed” level, weekly broken-link check that opens an issue, internal link check on every build |
 | **Weekly trackers** | New L/L Research transcripts (links only) and new scholarship from OpenAlex on the archive's subjects (research-feed page) |
@@ -102,7 +102,9 @@ build.py, extras.py       turn content into the site in _site/ (extras: map, the
 tools/                    new_text.py, check_texts.py, check_internal_links.py, check_links.py,
                           track_llresearch.py, track_scholarship.py, import_gutenberg.py, sw-template.js
 content/mirror/           full-text books (imported; rendered by mirror_pages.py)
-.github/workflows/        automatic build and publish to GitHub Pages
+.github/workflows/        pages.yml: build and publish to GitHub Pages; apps.yml: build the apps
+apps/mobile/              Android app (Capacitor): config, launcher icons, launch screen
+apps/desktop/             Windows/macOS/Linux app (Electron): main.js and installer settings
 ```
 
 ## Translation and copyright policy

@@ -261,3 +261,13 @@ details.filters summary { cursor: pointer; color: var(--ink2); }
 .mirror-note { font-size: .92rem; }
 .mirror-toc li { margin: .2rem 0; }
 .st-local { font-size: .85rem; font-weight: 600; }
+
+/* app downloads page */
+.in-app .get-app, .in-app .app-promo { display: none; }
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+.dl-card { display: block; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); }
+.dl-card:hover { border-color: var(--acc); color: var(--ink); }
+.dl-card strong { display: block; font: 600 1.1rem var(--sans); color: var(--acc); }
+.dl-card span { display: block; font: 14px/1.45 var(--sans); color: var(--ink2); margin-top: 4px; }
+.dl-card.main { border: 2px solid var(--acc); }
+.app-promo { font: 15px var(--sans); }

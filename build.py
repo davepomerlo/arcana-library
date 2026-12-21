@@ -213,7 +213,7 @@ def page(site, *, title, body, depth, description=None, body_class=""):
 <footer class="site-f">
   <div class="wrap">
     <p>{esc(site['name'])} · an open archive. Texts are public domain or newly translated for this site; each page states its sources.</p>
-    <p><a href="{r}about.html">Sources &amp; translation policy</a> · <a href="{r}contribute.html">Help check the texts</a> · <a href="{r}data.html">Download the data</a> · <a href="{r}research-feed.html">New research</a> · <a href="{esc(site.get('repo_url', '#'))}">Source on GitHub</a> · Built {date.today().isoformat()}</p>
+    <p><a href="{r}about.html">Sources &amp; translation policy</a> · <a href="{r}contribute.html">Help check the texts</a> · <a href="{r}app.html" class="get-app">Get the app</a> · <a href="{r}data.html">Download the data</a> · <a href="{r}research-feed.html">New research</a> · <a href="{esc(site.get('repo_url', '#'))}">Source on GitHub</a> · Built {date.today().isoformat()}</p>
     <p class="muted" id="net-status" hidden></p>
   </div>
 </footer>
@@ -610,7 +610,7 @@ def build():
 <p class="lede">{esc(site['description'])}</p>
 <form class="hero-s" action="search.html" method="get" role="search"><input type="search" name="q" placeholder="Search the archive…" aria-label="Search the archive"><button type="submit">Search</button></form>
 <p class="random-row"><a href="search.html" id="random-text" class="random-btn"><span class="random-die" aria-hidden="true">⚄</span><span><strong>Open a random text</strong><small>Not sure where to start? Let chance pick one.</small></span></a></p>
-<p class="muted">{len(texts)} texts in {len(langs)} original languages · {len(works)} works in the Library · {len(all_trads)} traditions</p>
+<p class="muted">{len(texts)} texts in {len(langs)} original languages · {len(works)} works in the Library · {len(all_trads)} traditions<span class="app-promo"> · <a href="app.html">get the app</a> for Android, Windows, Mac and Linux</span></p>
 </section>
 <div class="sec-grid">{sec_cards}</div>
 <h2 class="band">Start here</h2>

@@ -1,0 +1,192 @@
+# Builds the Arcana Library apps and puts them on the "app-latest" release:
+#   Android (.apk, Capacitor) · Windows (.exe installer) · macOS (.dmg) · Linux (.AppImage, .deb) (Electron)
+# Every app bundles the whole site (_site/), so it works offline. Download links on the site
+# (app.html) point to https://github.com/<repo>/releases/latest/download/<file>.
+#
+# Runs when the content or the app code changes on main, and can be started by hand
+# (Actions → Build apps → Run workflow).
+#
+# Android signing: add the repository secrets ANDROID_KEYSTORE_B64 (base64 of a PKCS12 key
+# file), ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS (Settings → Secrets and variables →
+# Actions). With them, every new APK installs over the previous one as an update. Without them,
+# each build is signed with a new throwaway key, so updating means uninstalling the old app first.
+# The key is never stored in the repository.
+name: Build apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "assets/**"
+      - "apps/**"
+      - "data/geo.yaml"
+      - "data/themes.yaml"
+      - "data/sacred-texts-mirror.yaml"
+      - "site.yaml"
+      - "build.py"
+      - "extras.py"
+      - "mirror_pages.py"
+      - ".github/workflows/apps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apps
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 3
+
+  android:
+    needs: site
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: apps/mobile/www
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+      - name: Create the Android project
+        run: |
+          npx cap add android
+          # our launcher icons and launch screen instead of Capacitor's defaults
+          find android/app/src/main/res -name 'splash.png' -delete
+          cp -r res/. android/app/src/main/res/
+          npx cap sync android
+      - name: Build the APK
+        working-directory: apps/mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Sign the APK
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > key.p12
+          else
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret: signing with a throwaway key (updates will need a reinstall)."
+            KS_PASS="$(openssl rand -hex 16)"
+            KS_ALIAS=arcana
+            keytool -genkeypair -keystore key.p12 -storetype PKCS12 -storepass "$KS_PASS" -keypass "$KS_PASS" \
+              -alias "$KS_ALIAS" -keyalg RSA -keysize 3072 -validity 18250 -dname "CN=Arcana Library"
+          fi
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          IN=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          "$BT/zipalign" -p -f 4 "$IN" aligned.apk
+          "$BT/apksigner" sign --ks key.p12 --ks-type PKCS12 --ks-key-alias "$KS_ALIAS" \
+            --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" --out Arcana-Library.apk aligned.apk
+          "$BT/apksigner" verify --print-certs Arcana-Library.apk | head -3
+          rm -f key.p12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-android
+          path: apps/mobile/Arcana-Library.apk
+          retention-days: 7
+
+  desktop:
+    needs: site
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: --win
+            name: app-windows
+          - os: macos-latest
+            target: --mac
+            name: app-mac
+          - os: ubuntu-latest
+            target: --linux
+            name: app-linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: apps/desktop/www
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Electron
+        run: npm install --no-audit --no-fund
+      - name: Build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder ${{ matrix.target }} --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            apps/desktop/dist/*.exe
+            apps/desktop/dist/*.dmg
+            apps/desktop/dist/*.AppImage
+            apps/desktop/dist/*.deb
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: [android, desktop]
+    if: ${{ !cancelled() && (needs.android.result == 'success' || needs.desktop.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: app-*
+          path: out
+          merge-multiple: true
+      - name: Replace the app-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          ls -la out
+          gh release delete app-latest -R "$REPO" --yes --cleanup-tag || true
+          {
+            echo "The Arcana Library as an app — the whole archive, readable offline."
+            echo
+            echo "Built automatically from commit ${GITHUB_SHA::7} on $(date -u +%Y-%m-%d)."
+            echo
+            echo "- **Android:** Arcana-Library.apk (Android 7 or newer; allow installs from your browser when asked)"
+            echo "- **Windows:** Arcana-Library-Setup.exe (if SmartScreen appears: More info → Run anyway)"
+            echo "- **Mac:** Arcana-Library-mac.dmg (first time: right-click the app → Open)"
+            echo "- **Linux:** Arcana-Library-linux.AppImage or .deb"
+            echo
+            echo "Installation help: https://davepomerlo.github.io/arcana-library/app.html"
+          } > notes.md
+          gh release create app-latest out/* -R "$REPO" --target "$GITHUB_SHA" \
+            --title "Arcana Library app (latest build)" --notes-file notes.md --latest
