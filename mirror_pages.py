@@ -105,12 +105,12 @@ def run(b, site, secs) -> list[dict]:
         f'<span class="w-meta">{esc(m.get("author") or "")} · {len(m.get("pages", []))} pages · downloaded {esc(m.get("fetched", ""))}</span></li>'
         for m in books)
     waiting = [x for x in planned if x["id"] not in done_ids]
-    wait_html = ("<h2>Queued</h2><p class=\"muted\">Listed in <code>data/sacred-texts-mirror.yaml</code> and downloaded on the next run of the site's build workflow.</p><ul class=\"works\">"
-                 + "".join(f'<li class="work">{esc(x["title"])}<span class="w-meta">{esc(x.get("author") or "")}</span></li>' for x in waiting)
+    wait_html = ("<h2>Not yet copied</h2><p class=\"muted\">These books are listed in <code>data/sacred-texts-mirror.yaml</code>, but sacred-texts.com refuses automated downloads from GitHub's servers (every request answered “403 Forbidden”, December 2026). We respect that, so for now they are linked rather than copied.</p><ul class=\"works\">"
+                 + "".join(f'<li class="work"><a href="{esc(x["start"][0])}" rel="noopener">{esc(x["title"])}</a><span class="w-meta">{esc(x.get("author") or "")} · read at sacred-texts.com</span></li>' for x in waiting)
                  + "</ul>") if waiting else ""
     body = f"""<nav class="crumbs"><a href="../index.html">Home</a> › <a href="../sacred-texts.html">sacred-texts.com collection</a></nav>
 <h1>Books mirrored from sacred-texts.com</h1>
-<p class="lede">Full copies of selected public-domain books from the Internet Sacred Text Archive, kept here so they can be read beside the archive's own texts.</p>
+<p class="lede">Full copies of selected public-domain books from the Internet Sacred Text Archive, to be read beside this archive's own texts — when the archive allows them to be downloaded.</p>
 <div class="note"><p>{TERMS_NOTE.replace("This page is", "These copies are")} Each page keeps the archive's attribution line and links to its original. To support the archive, buy it on <a href="https://sacred-texts.com/cdshop/index.htm" rel="noopener">DVD or USB</a>.</p></div>
 {('<ul class="works">' + rows + '</ul>') if rows else '<p class="muted">No books have been downloaded yet.</p>'}
 {wait_html}"""

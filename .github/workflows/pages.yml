@@ -47,8 +47,11 @@ jobs:
             git push
           fi
       - name: Mirror queued books from sacred-texts.com
-        # Runs on every build but only downloads books not yet in content/mirror/,
-        # so it is quick unless something new was added to data/sacred-texts-mirror.yaml.
+        # Switched off: sacred-texts.com answers every request from GitHub's servers with
+        # "403 Forbidden" (checked 21 Dec 2026), and we respect that rather than work around it.
+        # To try again, add a repository variable MIRROR_SACRED_TEXTS = true
+        # (Settings > Secrets and variables > Actions > Variables).
+        if: vars.MIRROR_SACRED_TEXTS == 'true'
         continue-on-error: true
         timeout-minutes: 150
         run: |
